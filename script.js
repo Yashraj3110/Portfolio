@@ -222,7 +222,7 @@ function initProjectsShowcase() {
                                 class="h-full w-auto object-contain rounded-lg border border-white/15 shadow-lg" />
                        </div>`
                     : `<img loading="lazy" decoding="async" width="800" height="500" src="${encodeURI(project.thumbnail)}" alt="${escapeHtml(project.name)} cover"
-                           class="w-full h-full object-cover object-center" />`;
+                           class="w-full h-full object-center" />`;
 
                 const visibleTech = project.technologies.slice(0, 4);
                 const extraTech = project.technologies.length - visibleTech.length;
@@ -445,6 +445,17 @@ function initProjectsShowcase() {
         lightbox.classList.add("is-open");
     }
 
+    function openStandaloneLightbox(src, caption) {
+        lightboxImg.src = encodeURI(src);
+        lightboxImg.alt = caption || "Preview";
+        lightboxCaption.textContent = caption || "";
+        lightboxPrevBtn.classList.add("hidden");
+        lightboxNextBtn.classList.add("hidden");
+        lightbox.classList.add("is-open");
+    }
+
+    window.__openStandaloneLightbox = openStandaloneLightbox;
+
     function closeLightbox() {
         lightbox.classList.remove("is-open");
     }
@@ -522,8 +533,8 @@ function initProjectsShowcase() {
     document.addEventListener("keydown", e => {
         if (lightbox.classList.contains("is-open")) {
             if (e.key === "Escape") closeLightbox();
-            if (e.key === "ArrowLeft") renderGalleryImage(activeImageIndex - 1);
-            if (e.key === "ArrowRight") renderGalleryImage(activeImageIndex + 1);
+            if (activeProject && e.key === "ArrowLeft") renderGalleryImage(activeImageIndex - 1);
+            if (activeProject && e.key === "ArrowRight") renderGalleryImage(activeImageIndex + 1);
             return;
         }
         if (modal.classList.contains("is-open")) {
@@ -543,9 +554,57 @@ function initProjectsShowcase() {
 
 
 /* ============================================================
+   3. INTERACTIVE SPOTLIGHT BANNER (3D TILT + LIGHTBOX)
+============================================================ */
+function initSpotlightCard() {
+    const card = document.getElementById("spotlight-card");
+    const sheen = document.getElementById("spotlight-sheen");
+    const bannerImg = document.getElementById("spotlight-banner-img");
+    const expandBtn = document.getElementById("spotlight-expand-btn");
+
+    if (!card) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReducedMotion) {
+        card.addEventListener("mousemove", e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rotateY = ((x / rect.width) - 0.5) * 6;
+            const rotateX = (0.5 - (y / rect.height)) * 5;
+
+            card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+            if (sheen) {
+                sheen.style.setProperty("--mouse-x", `${x}px`);
+                sheen.style.setProperty("--mouse-y", `${y}px`);
+            }
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+    }
+
+    const openBannerPreview = () => {
+        if (typeof window.__openStandaloneLightbox === "function") {
+            window.__openStandaloneLightbox(
+                "images/fullstack-banner.jpg",
+                "Yashraj Singh Rathore — Full Stack Developer (Laravel • MERN Stack • React Native)"
+            );
+        }
+    };
+
+    if (bannerImg) bannerImg.addEventListener("click", openBannerPreview);
+    if (expandBtn) expandBtn.addEventListener("click", openBannerPreview);
+}
+
+
+/* ============================================================
    INIT EVERYTHING
 ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
     initSectionNavigation();
     initProjectsShowcase();
+    initSpotlightCard();
 });

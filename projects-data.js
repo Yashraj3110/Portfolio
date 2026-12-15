@@ -154,42 +154,42 @@ window.PORTFOLIO_PROJECTS = [
         liveUrl: "https://demo.edumaven.in/login",
         githubUrl: "https://github.com/Yashraj3110/EdumavenAdmin"
     },
-    {
-        id: "wa",
-        name: "Wix Applications",
-        subtitle: "Nayra Apps • Wix App Market",
-        category: "company",
-        categoryLabel: "Company",
-        context: "Spanco Web Technologies",
-        shortDescription:
-            "MERN and Wix Velo extensions published on the Wix App Market enabling e-commerce stores to add custom Size Charts and Product FAQs without code.",
-        overview:
-            "Production e-commerce extensions built for the Wix App Market (Nayra Apps) using the MERN stack and Wix Velo SDK. Designed to help online store owners enrich product pages with customizable Size Chart designers and Product FAQ builders with real-time storefront syncing.",
-        technologies: [
-            "MongoDB",
-            "Express.js",
-            "React.js",
-            "Node.js",
-            "Wix Velo SDK"
-        ],
-        features: [
-            "Interactive Size Chart Designer for e-commerce product pages",
-            "Dynamic Product FAQ Builder with customizable styling",
-            "Built with MERN stack integrated via Wix Velo SDK",
-            "Custom merchant admin dashboards inside Wix",
-            "Real-time product page updates with zero coding required"
-        ],
-        thumbnail: "./images/sp.jpg",
-        thumbnailType: "landscape",
-        screenshots: [
-            {
-                src: "./images/sp.jpg",
-                caption: "Wix App Market Extensions (Size Chart & FAQ Builder)"
-            }
-        ],
-        liveUrl: "https://www.wix.com/app-market/developer/nayra-apps",
-        githubUrl: "https://github.com/Yashraj3110/wix.pricing-plan-app"
-    },
+    // {
+    //     id: "wa",
+    //     name: "Wix Applications",
+    //     subtitle: "Nayra Apps • Wix App Market",
+    //     category: "company",
+    //     categoryLabel: "Company",
+    //     context: "Spanco Web Technologies",
+    //     shortDescription:
+    //         "MERN and Wix Velo extensions published on the Wix App Market enabling e-commerce stores to add custom Size Charts and Product FAQs without code.",
+    //     overview:
+    //         "Production e-commerce extensions built for the Wix App Market (Nayra Apps) using the MERN stack and Wix Velo SDK. Designed to help online store owners enrich product pages with customizable Size Chart designers and Product FAQ builders with real-time storefront syncing.",
+    //     technologies: [
+    //         "MongoDB",
+    //         "Express.js",
+    //         "React.js",
+    //         "Node.js",
+    //         "Wix Velo SDK"
+    //     ],
+    //     features: [
+    //         "Interactive Size Chart Designer for e-commerce product pages",
+    //         "Dynamic Product FAQ Builder with customizable styling",
+    //         "Built with MERN stack integrated via Wix Velo SDK",
+    //         "Custom merchant admin dashboards inside Wix",
+    //         "Real-time product page updates with zero coding required"
+    //     ],
+    //     thumbnail: "./images/sp.jpg",
+    //     thumbnailType: "landscape",
+    //     screenshots: [
+    //         {
+    //             src: "./images/sp.jpg",
+    //             caption: "Wix App Market Extensions (Size Chart & FAQ Builder)"
+    //         }
+    //     ],
+    //     liveUrl: "https://www.wix.com/app-market/developer/nayra-apps",
+    //     githubUrl: "https://github.com/Yashraj3110/wix.pricing-plan-app"
+    // },
 
     // =========================================================================
     // PERSONAL PROJECTS
@@ -426,42 +426,42 @@ window.PORTFOLIO_PROJECTS = [
         liveUrl: null,
         githubUrl: null
     },
-    {
-        id: "cem",
-        name: "CourseEasy (MERN)",
-        subtitle: "MERN E-Learning Platform",
-        category: "personal",
-        categoryLabel: "Personal",
-        context: "Personal Full-Stack Project",
-        shortDescription:
-            "MERN-based learning platform with JWT authentication, video lecture playlists, real-time progress tracking, Q&A discussions, and admin controls.",
-        overview:
-            "Modern MERN-stack e-learning application delivering secure JWT authentication, structured video lecture playlists, student progress tracking stored in MongoDB, certificate generation, lecture Q&A discussions, and dedicated instructor/admin controls.",
-        technologies: [
-            "MongoDB",
-            "Express.js",
-            "React.js",
-            "Node.js",
-            "JWT"
-        ],
-        features: [
-            "React student and instructor dashboards",
-            "JWT-secured Node.js / Express REST API",
-            "Video lecture streaming and playlist management",
-            "Certificate generation and MongoDB progress tracking",
-            "Lecture Q&A discussions and admin controls"
-        ],
-        thumbnail: "./images/cem.jpg",
-        thumbnailType: "landscape",
-        screenshots: [
-            {
-                src: "./images/cem.jpg",
-                caption: "CourseEasy MERN Platform Interface"
-            }
-        ],
-        liveUrl: "https://course-easy.vercel.app/HomePage",
-        githubUrl: "https://github.com/Yashraj3110/Course-Easy"
-    },
+    // {
+    //     id: "cem",
+    //     name: "CourseEasy (MERN)",
+    //     subtitle: "MERN E-Learning Platform",
+    //     category: "personal",
+    //     categoryLabel: "Personal",
+    //     context: "Personal Full-Stack Project",
+    //     shortDescription:
+    //         "MERN-based learning platform with JWT authentication, video lecture playlists, real-time progress tracking, Q&A discussions, and admin controls.",
+    //     overview:
+    //         "Modern MERN-stack e-learning application delivering secure JWT authentication, structured video lecture playlists, student progress tracking stored in MongoDB, certificate generation, lecture Q&A discussions, and dedicated instructor/admin controls.",
+    //     technologies: [
+    //         "MongoDB",
+    //         "Express.js",
+    //         "React.js",
+    //         "Node.js",
+    //         "JWT"
+    //     ],
+    //     features: [
+    //         "React student and instructor dashboards",
+    //         "JWT-secured Node.js / Express REST API",
+    //         "Video lecture streaming and playlist management",
+    //         "Certificate generation and MongoDB progress tracking",
+    //         "Lecture Q&A discussions and admin controls"
+    //     ],
+    //     thumbnail: "./images/cem.jpg",
+    //     thumbnailType: "landscape",
+    //     screenshots: [
+    //         {
+    //             src: "./images/cem.jpg",
+    //             caption: "CourseEasy MERN Platform Interface"
+    //         }
+    //     ],
+    //     liveUrl: "https://course-easy.vercel.app/HomePage",
+    //     githubUrl: "https://github.com/Yashraj3110/Course-Easy"
+    // },
     // {
     //     id: "eb",
     //     name: "E-Buy",
