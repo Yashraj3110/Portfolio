@@ -68,8 +68,8 @@ window.PORTFOLIO_PROJECTS = [
                 caption: "Opportunity Pipeline Breakdown"
             }
         ],
-        liveUrl: "https://crm.betterstudy.in/v2/login",
-        githubUrl: "https://github.com/Yashraj3110/CPU_CRM"
+        liveUrl: null,
+        githubUrl: null
     },
     {
         id: "erp",
@@ -151,8 +151,8 @@ window.PORTFOLIO_PROJECTS = [
                 caption: "Event Planner"
             }
         ],
-        liveUrl: "https://demo.edumaven.in/login",
-        githubUrl: "https://github.com/Yashraj3110/EdumavenAdmin"
+        liveUrl: null,
+        githubUrl: null
     },
     // {
     //     id: "wa",
@@ -252,8 +252,60 @@ window.PORTFOLIO_PROJECTS = [
                 caption: "Course Q&A Discussion Forum"
             }
         ],
-        liveUrl: "https://course-easy.infinityfreeapp.com/",
-        githubUrl: "https://github.com/Yashraj3110/course-easy-laravel"
+        liveUrl: "https://c-easy.rf.gd",
+        githubUrl: null
+    }, {
+        id: "cbt-exam-simulator",
+        name: "CBT Exam Simulator",
+        subtitle: "SSC CHSL Tier 1 Test Platform",
+        category: "personal",
+        categoryLabel: "Personal",
+        context: "Personal Full-Stack Project",
+        shortDescription:
+            "Authentic Computer-Based Test simulator for SSC CHSL Tier 1 featuring a live exam interface, question palette, countdown timer, and detailed analytics.",
+        overview:
+            "Full-stack Computer-Based Test (CBT) simulation platform designed to replicate the real SSC CHSL Tier 1 exam environment. Supports 5 years of previous year papers, full-length mocks, and subject/chapter-wise practice with a live timer, question status palette, mark-for-review workflow, fullscreen enforcement, and resume capability.",
+        technologies: [
+            "Laravel",
+            "PHP",
+            "MySQL",
+            "JavaScript",
+            "HTML5 / CSS3"
+        ],
+        features: [
+            "Authentic CBT exam interface with question palette and section navigation",
+            "Live countdown timer with Mark for Review and Clear Response actions",
+            "Auto-save progress allowing students to resume interrupted attempts",
+            "Previous Year Papers (2019-2023), Full Mock Tests, and Subject/Chapter modes",
+            "Student dashboard tracking attempts, average score, and best percentile",
+            "Secure exam controls with fullscreen enforcement and tab-switch detection"
+        ],
+        thumbnail: "./images/CBTexam/0-cover.png",
+        thumbnailType: "landscape",
+        screenshots: [
+            {
+                src: "./images/CBTexam/0-cover.png",
+                caption: "CBT Exam Simulator Cover"
+            },
+            {
+                src: "./images/CBTexam/1-home.png",
+                caption: "SSC CHSL CBT Simulator Landing Page"
+            },
+            {
+                src: "./images/CBTexam/2-student-dashboard.png",
+                caption: "Student Preparation Dashboard & Recent Attempts"
+            },
+            {
+                src: "./images/CBTexam/3-exam-library.png",
+                caption: "Filterable Exam Library (PYQs, Full Mocks & Subject Tests)"
+            },
+            {
+                src: "./images/CBTexam/4-live-exam.png",
+                caption: "Live CBT Exam Interface with Timer & Question Palette"
+            }
+        ],
+        liveUrl: "https://cbtmock.rf.gd",
+        githubUrl: null
     },
     {
         id: "call-force-ai",
@@ -317,59 +369,7 @@ window.PORTFOLIO_PROJECTS = [
         liveUrl: null,
         githubUrl: null
     },
-    {
-        id: "cbt-exam-simulator",
-        name: "CBT Exam Simulator",
-        subtitle: "SSC CHSL Tier 1 Test Platform",
-        category: "personal",
-        categoryLabel: "Personal",
-        context: "Personal Full-Stack Project",
-        shortDescription:
-            "Authentic Computer-Based Test simulator for SSC CHSL Tier 1 featuring a live exam interface, question palette, countdown timer, and detailed analytics.",
-        overview:
-            "Full-stack Computer-Based Test (CBT) simulation platform designed to replicate the real SSC CHSL Tier 1 exam environment. Supports 5 years of previous year papers, full-length mocks, and subject/chapter-wise practice with a live timer, question status palette, mark-for-review workflow, fullscreen enforcement, and resume capability.",
-        technologies: [
-            "Laravel",
-            "PHP",
-            "MySQL",
-            "JavaScript",
-            "HTML5 / CSS3"
-        ],
-        features: [
-            "Authentic CBT exam interface with question palette and section navigation",
-            "Live countdown timer with Mark for Review and Clear Response actions",
-            "Auto-save progress allowing students to resume interrupted attempts",
-            "Previous Year Papers (2019-2023), Full Mock Tests, and Subject/Chapter modes",
-            "Student dashboard tracking attempts, average score, and best percentile",
-            "Secure exam controls with fullscreen enforcement and tab-switch detection"
-        ],
-        thumbnail: "./images/CBTexam/0-cover.png",
-        thumbnailType: "landscape",
-        screenshots: [
-            {
-                src: "./images/CBTexam/0-cover.png",
-                caption: "CBT Exam Simulator Cover"
-            },
-            {
-                src: "./images/CBTexam/1-home.png",
-                caption: "SSC CHSL CBT Simulator Landing Page"
-            },
-            {
-                src: "./images/CBTexam/2-student-dashboard.png",
-                caption: "Student Preparation Dashboard & Recent Attempts"
-            },
-            {
-                src: "./images/CBTexam/3-exam-library.png",
-                caption: "Filterable Exam Library (PYQs, Full Mocks & Subject Tests)"
-            },
-            {
-                src: "./images/CBTexam/4-live-exam.png",
-                caption: "Live CBT Exam Interface with Timer & Question Palette"
-            }
-        ],
-        liveUrl: null,
-        githubUrl: null
-    },
+    
     {
         id: "service-booking-app",
         name: "React Native Service Booking App",

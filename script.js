@@ -139,7 +139,7 @@ function initProjectsShowcase() {
 
     if (!grid || !modal || !projects.length) return;
 
-    let activeFilter = "all";
+    let activeFilter = "demo";
     let activeProject = null;
     let activeImageIndex = 0;
     let lastFocusedEl = null;
@@ -153,13 +153,23 @@ function initProjectsShowcase() {
             .replace(/'/g, "&#39;");
     }
 
+    function hasLiveDemo(project) {
+        return Boolean(project && project.liveUrl);
+    }
+
+    function hasPublicGithub(project) {
+        return Boolean(project && project.githubUrl && !project.githubPrivate && !project.isPrivateRepo);
+    }
+
     function getFilteredProjects() {
+        if (activeFilter === "demo") return projects.filter(hasLiveDemo);
         if (activeFilter === "all") return projects;
         return projects.filter(p => p.category === activeFilter);
     }
 
     function updateTabCounts() {
         const counts = {
+            demo: projects.filter(hasLiveDemo).length,
             all: projects.length,
             company: projects.filter(p => p.category === "company").length,
             personal: projects.filter(p => p.category === "personal").length
@@ -189,7 +199,7 @@ function initProjectsShowcase() {
                 </a>`
             );
         }
-        if (project.githubUrl) {
+        if (hasPublicGithub(project)) {
             parts.push(
                 `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer"
                     data-external-link="true"
@@ -199,10 +209,10 @@ function initProjectsShowcase() {
                 </a>`
             );
         }
-        if (!project.liveUrl && !project.githubUrl) {
+        if (!hasLiveDemo(project) && !hasPublicGithub(project)) {
             parts.push(
                 `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-medium text-gray-400 bg-white/[0.04] border border-white/10">
-                    Local / Showcase
+                    Showcase
                 </span>`
             );
         }
@@ -211,6 +221,15 @@ function initProjectsShowcase() {
 
     function renderCards() {
         const list = getFilteredProjects();
+        if (!list.length) {
+            grid.innerHTML = `
+                <div class="col-span-full py-12 text-center rounded-2xl border border-white/10 bg-white/[0.02] text-gray-400 text-sm">
+                    No projects found in this category yet.
+                </div>
+            `;
+            if (gridScroll) gridScroll.scrollTop = 0;
+            return;
+        }
         grid.innerHTML = list
             .map(project => {
                 const badgeCls = project.category === "company" ? "badge-company" : "badge-personal";
@@ -316,21 +335,13 @@ function initProjectsShowcase() {
             );
         }
 
-        if (project.githubUrl) {
+        if (hasPublicGithub(project)) {
             items.push(
                 `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer"
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white border border-slate-600/70 hover:bg-slate-700 transition">
                     <span>GitHub Repo</span>
                     <span aria-hidden="true">↗</span>
                 </a>`
-            );
-        }
-
-        if (!project.liveUrl && !project.githubUrl) {
-            items.push(
-                `<span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800/85 text-slate-200 border border-slate-600/60">
-                    <span>Showcase Project • Private Repo</span>
-                </span>`
             );
         }
         return items.join("");
@@ -480,7 +491,7 @@ function initProjectsShowcase() {
     // Tab clicks
     tabs.forEach(tab => {
         tab.addEventListener("click", () => {
-            activeFilter = tab.dataset.filter || "all";
+            activeFilter = tab.dataset.filter || "demo";
             updateTabCounts();
             renderCards();
         });
