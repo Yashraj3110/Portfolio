@@ -254,7 +254,8 @@ window.PORTFOLIO_PROJECTS = [
         ],
         liveUrl: "https://c-easy.rf.gd",
         githubUrl: null
-    }, {
+    },
+    {
         id: "cbt-exam-simulator",
         name: "CBT Exam Simulator",
         subtitle: "SSC CHSL Tier 1 Test Platform",
@@ -369,7 +370,68 @@ window.PORTFOLIO_PROJECTS = [
         liveUrl: null,
         githubUrl: null
     },
-    
+    {
+        id: "narmitech-website",
+        name: "NarmiTech",
+        subtitle: "Elite Tech Recruitment & Web Software",
+        category: "personal",
+        categoryLabel: "personal",
+        context: "Static Corporate Website",
+
+        shortDescription:
+            "Modern corporate website showcasing NarmiTech's two core services: elite technical recruitment and handcrafted web software development.",
+
+        overview:
+            "A premium, responsive corporate website built for NarmiTech, bringing its technical recruitment and web software services together under one digital presence. The website features a modern dark-themed interface, interactive service sections, performance-focused layouts, and clear inquiry pathways to help businesses connect with talent and build scalable digital solutions.",
+
+        technologies: [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "Responsive Web Design"
+        ],
+
+        features: [
+            "Modern dark-themed corporate design with blue and green accents",
+            "Responsive homepage with a prominent hero section and service highlights",
+            "Dedicated technical recruitment and talent sourcing service section",
+            "Web software development service showcase",
+            "Client stories and contact navigation sections",
+            "Interactive navigation and launch inquiry call-to-action",
+            "Key business metrics and service performance highlights",
+            "Connect Pricing Configurator for technical recruitment services",
+            "Optimized layouts for desktop and mobile devices"
+        ],
+
+        thumbnail: "./images/NarmiTech/0-cover.png",
+        thumbnailType: "landscape",
+
+        screenshots: [
+            {
+                src: "./images/NarmiTech/0-cover.png",
+                caption: "NarmiTech Corporate Website Overview"
+            },
+            {
+                src: "./images/NarmiTech/1-home.png",
+                caption: "Homepage with Hero Section, Business Metrics & Service Pillars"
+            },
+            {
+                src: "./images/NarmiTech/2-connect-sourcing.png",
+                caption: "Connect sourcing"
+            },
+            {
+                src: "./images/NarmiTech/3-build-web-software.png",
+                caption: "Build web software"
+            },
+            {
+                src: "./images/NarmiTech/4-contact.png",
+                caption: "Contact"
+            }
+        ],
+
+        liveUrl: "https://yashraj3110.github.io/Narmi",
+        githubUrl: null
+    },
     {
         id: "service-booking-app",
         name: "React Native Service Booking App",
